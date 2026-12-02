@@ -2,6 +2,14 @@
 
 # Changelog
 
+## Unstable
+
+Changes on the `unstable` branch that are not part of a release yet. Rename
+this section to the version number when the next release is cut.
+
+### Wien2k
+* Remove the `init_dmftpr` script. dftkit installs a fixed version of it to the same path, which this copy overwrote: it always writes the energy window, reads `<case>.struct` instead of the first `*.struct`, and checks the orbital letters
+
 ## Version 4.0.0
 
 DFTTools Version 4.0.0 is a major release that
