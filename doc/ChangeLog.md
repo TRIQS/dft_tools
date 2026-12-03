@@ -2,6 +2,11 @@
 
 # Changelog
 
+## Version 4.0.1
+
+### Wien2k
+* `init_dmftpr`: always write the projection window. Before, a unit other than `ev`/`eV`/`Ev` (e.g. `Ry` or `EV`) left the window line out of `case.indmftpr`, and windows given in eV were rounded to 0.01 Ry. Unknown orbital letters are now rejected instead of raising `KeyError`, `<case>.struct` is read instead of the first `*.struct`, and the file is written only after all answers are in. The script is the same as the one maintained in dftkit, which will ship it from 4.1.0 on; DFTTools will drop its copy then
+
 ## Version 4.0.0
 
 DFTTools Version 4.0.0 is a major release that
