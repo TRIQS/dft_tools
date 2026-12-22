@@ -92,3 +92,20 @@ sumk.set_Sigma(Sigma_iw)
 sumk.n_k = 1
 
 deltaN, dens, en_corr = sumk.calc_density_correction(dm_type='qe', filename='dump.h5')
+# Test spin-orbit coupled
+w90_ref_file = 'SrVO3_col_blochbasis_SO.ref.h5'
+shutil.copy(w90_ref_file, 'SrVO3_col_blochbasis_SO.test.h5')
+
+sumk = SumkDFT(hdf_file='SrVO3_col_blochbasis_SO.test.h5', mesh=mesh)
+
+Sigma_iw = [
+    sumk.block_structure.create_gf(ish=iineq, gf_function=Gf, space='solver', mesh=sumk.mesh) for iineq in range(sumk.n_inequiv_shells)
+]
+
+for iineq in range(sumk.n_inequiv_shells):
+    Sigma_iw[iineq] << 0.1 + 0.0j
+
+sumk.set_Sigma(Sigma_iw)
+# little hack to speed up the calculation
+sumk.n_k = 1
+deltaN, dens, en_corr = sumk.calc_density_correction(dm_type='qe', filename='dump.h5')
